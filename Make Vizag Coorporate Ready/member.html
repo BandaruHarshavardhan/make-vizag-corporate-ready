@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Member Profile · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Explore the profile, role, skills, and community contributions of an MVCR core team member." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <div id="member-profile-root"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/team.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("team");
+      window.MVCR.initMemberPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

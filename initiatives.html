@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Initiatives · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Explore MVCR's workshops, career development programs, networking mixers, skill-building sessions, and community projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/bootstrap-theme.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Initiatives &amp; Programs</span>
+        <h1 class="page-hero__title">What We Do at MVCR</h1>
+        <p class="page-hero__subtitle">
+          Community initiatives and programs focused on corporate readiness for students in Visakhapatnam.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs" id="initiatives-tabs" role="tablist" aria-label="Filter initiatives by category"></div>
+        <div class="initiatives-grid" id="initiatives-page-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--offwhite">
+      <div class="container" id="initiatives-join-banner"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/initiatives.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("initiatives");
+      window.MVCR.initInitiativesPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Our Community · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Apply to join Make Vizag Corporate Ready (MVCR) and accelerate your journey from campus to corporate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Join Our Community</span>
+        <h1 class="page-hero__title">Your Career Journey Starts Here.</h1>
+        <p class="page-hero__subtitle">
+          Be part of a community that helps you grow, learn, and prepare for the professional world in Visakhapatnam.
+        </p>
+        <div id="join-primary-actions" style="display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-8);"></div>
+      </div>
+    </section>
+
+    <section class="section" id="join-benefits-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Why Join MVCR</span>
+          <h2 class="section-title">What You Gain as a Member</h2>
+          <p class="section-subtitle">
+            Designed for ambitious students across Visakhapatnam ready to invest in their professional growth.
+          </p>
+        </div>
+        <div class="initiatives-grid" id="join-benefits-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("join");
+      window.MVCR.initJoinPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   MVCR Animations & Interactive Micro-Interactions
+   Smooth, GPU-accelerated (transform & opacity) with reduced-motion support.
+   ========================================================================== */
+
+/* Top Scroll Progress Bar */
+.mvcr-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-indigo) 0%, var(--color-amethyst) 60%, var(--color-lilac) 100%);
+  z-index: 60;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* Back to Top Floating Button */
+.mvcr-back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-indigo);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-indigo);
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 220ms var(--ease-out),
+              transform 220ms var(--ease-out),
+              background-color 180ms ease;
+}
+
+.mvcr-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.mvcr-back-to-top:hover {
+  background: var(--color-amethyst);
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Scroll Reveal */
+.mvcr-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.mvcr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Staggered Entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.hero-anim-1 { animation: heroFadeUp 520ms var(--ease-out) 40ms both; }
+.hero-anim-2 { animation: heroFadeUp 560ms var(--ease-out) 120ms both; }
+.hero-anim-3 { animation: heroFadeUp 560ms var(--ease-out) 200ms both; }
+.hero-anim-4 { animation: heroFadeUp 560ms var(--ease-out) 280ms both; }
+.hero-anim-5 { animation: heroFadeUp 600ms var(--ease-out) 340ms both; }
+.hero-anim-visual { animation: heroFadeUp 680ms var(--ease-out) 180ms both; }
+
+.hero__float-card {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-lilac-25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulseGlow 7s ease-in-out infinite;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive Card & Icon Hover Polish */
+.focus-card {
+  cursor: default;
+}
+
+.focus-card__icon {
+  transition: transform 240ms var(--ease-out), background 240ms ease, color 240ms ease;
+}
+
+.focus-card:hover .focus-card__icon {
+  transform: scale(1.08) rotate(-3deg);
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+
+/* Primary Button Shine Effect */
+.btn-mvcr-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-mvcr-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  transition: left 480ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-mvcr-primary:hover::after {
+  left: 140%;
+}
+
+/* Interactive Accordion / Approach Items on Member Profile */
+.mvcr-accordion-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-offwhite);
+  overflow: hidden;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast);
+}
+
+.mvcr-accordion-item:hover,
+.mvcr-accordion-item.is-open {
+  border-color: var(--color-amethyst);
+  background: var(--color-white);
+}
+
+.mvcr-accordion-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-indigo);
+  cursor: pointer;
+}
+
+.mvcr-accordion-chevron {
+  transition: transform 220ms var(--ease-out);
+  flex-shrink: 0;
+}
+
+.mvcr-accordion-item.is-open .mvcr-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.mvcr-accordion-body {
+  padding: 0 18px 16px;
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  line-height: 1.7;
+}
+
+/* Copy Feedback Pill */
+.copy-toast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-indigo);
+  background: var(--color-lilac-25);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 576px) {
+  .mvcr-back-to-top {
+    bottom: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mvcr-reveal,
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4,
+  .hero-anim-5,
+  .hero-anim-visual,
+  .hero__float-card,
+  .hero::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

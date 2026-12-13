@@ -1,0 +1,95 @@
+/* ==========================================================================
+   MVCR Design System Tokens (Normal Light Theme)
+   Brand Palette:
+     - Indigo:   #4C0082 (Primary)
+     - Amethyst: #9460C7 (Secondary Accent)
+     - Lilac:    #C5A1C7 (Supporting)
+     - White / Off-White backgrounds
+   ========================================================================== */
+
+:root {
+  /* Brand Colors (Strictly 3 purples + neutrals) */
+  --color-indigo: #4C0082;
+  --color-indigo-deep: #370061;
+  --color-indigo-active: #3b0066;
+  --color-amethyst: #9460C7;
+  --color-lilac: #C5A1C7;
+
+  /* Brand Alpha Variants */
+  --color-indigo-90: rgba(76, 0, 130, 0.9);
+  --color-indigo-12: rgba(76, 0, 130, 0.12);
+  --color-indigo-08: rgba(76, 0, 130, 0.08);
+  --color-amethyst-15: rgba(148, 96, 199, 0.15);
+  --color-amethyst-08: rgba(148, 96, 199, 0.08);
+  --color-lilac-25: rgba(197, 161, 199, 0.25);
+  --color-lilac-15: rgba(197, 161, 199, 0.15);
+  --color-lilac-08: rgba(197, 161, 199, 0.08);
+
+  /* Light Neutrals */
+  --color-white: #FFFFFF;
+  --color-offwhite: #FAFAFC;
+  --color-surface: #F5F4F8;
+  --color-border: #E6E3EE;
+  --color-border-strong: #D5CFE3;
+  --color-ink: #171320;
+  --color-ink-secondary: #3D374B;
+  --color-ink-muted: #4E485E;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.625rem;
+  --text-5xl: 3.5rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(23, 19, 32, 0.04);
+  --shadow-sm: 0 4px 12px rgba(23, 19, 32, 0.05);
+  --shadow-md: 0 10px 30px rgba(76, 0, 130, 0.07);
+  --shadow-lg: 0 20px 50px rgba(76, 0, 130, 0.10);
+  --shadow-indigo: 0 10px 24px rgba(76, 0, 130, 0.22);
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 76px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --duration-slow: 300ms;
+
+  /* Z-index scale */
+  --z-sticky: 20;
+  --z-navbar: 30;
+  --z-modal: 50;
+}

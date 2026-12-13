@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Vizag Corporate Ready (MVCR) · Your Potential. Your Skills. Your Future.</title>
+  <meta name="description" content="Empowering Vizag's students to develop the skills, confidence and professional mindset needed to thrive in the corporate world." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/bootstrap-theme.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" id="hero-section"></section>
+
+    <!-- SECTION 2: ABOUT MVCR -->
+    <section class="section section--offwhite" id="about">
+      <div id="about-preview"></div>
+    </section>
+
+    <!-- SECTION 3: OUR FOCUS AREAS -->
+    <section class="section" id="focus-areas">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">Our Focus Areas</span>
+          <h2 class="section-title">Our Focus Areas</h2>
+          <p class="section-subtitle">
+            Core areas guiding Make Vizag Corporate Ready's student-focused approach.
+          </p>
+        </div>
+        <div class="focus-grid" id="focus-areas-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OUR TEAM -->
+    <section class="section section--lilac-tint" id="team">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Leadership &amp; Core Team</span>
+          <h2 class="section-title">Meet the People Behind MVCR</h2>
+          <p class="section-subtitle">
+            A dedicated team of student leaders and builders driving corporate readiness across Visakhapatnam. Click any profile to explore their story and contributions.
+          </p>
+        </div>
+        <div id="home-team-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INITIATIVES -->
+    <section class="section" id="initiatives">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Initiatives</span>
+          <h2 class="section-title">What We Do</h2>
+          <p class="section-subtitle">
+            Structured workshops, career programs, and peer-led projects designed to turn campus ambition into workplace capability.
+          </p>
+        </div>
+        <div class="initiatives-grid" id="home-initiatives-grid"></div>
+        <div style="margin-top: var(--space-10); text-align: center;">
+          <a href="initiatives.html" class="btn btn--secondary">Explore All Initiatives</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COMMUNITY IMPACT -->
+    <section class="section impact-band" id="impact"></section>
+
+    <!-- SECTION 7: EVENTS -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Events &amp; Sessions</span>
+          <h2 class="section-title">Discover What's Happening</h2>
+          <p class="section-subtitle" id="home-events-subtitle">
+            Join upcoming workshops, networking mixers, and career sessions across Visakhapatnam and online.
+          </p>
+        </div>
+        <div class="events-grid" id="home-events-grid"></div>
+        <div id="home-events-cta" style="margin-top: var(--space-10); text-align: center;">
+          <a href="events.html" class="btn btn--secondary">View Full Events Calendar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: JOIN OUR COMMUNITY -->
+    <section class="section section--offwhite" id="join">
+      <div class="container" id="home-join-banner"></div>
+    </section>
+  </main>
+
+  <!-- SECTION 9: FOOTER -->
+  <div id="site-footer"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/team.js"></script>
+  <script src="data/initiatives.js"></script>
+  <script src="data/events.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("home");
+      window.MVCR.initHomePage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

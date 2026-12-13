@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Discover upcoming MVCR workshops, career sessions, and past event highlights in Visakhapatnam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Events &amp; Sessions</span>
+        <h1 class="page-hero__title">Discover What's Happening</h1>
+        <p class="page-hero__subtitle">
+          Community events, sessions, and activities from Make Vizag Corporate Ready (MVCR).
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Upcoming</span>
+          <h2 class="section-title">Upcoming Events</h2>
+        </div>
+        <div class="events-grid" id="upcoming-events-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--offwhite" id="past-events-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Archive</span>
+          <h2 class="section-title">Past Events &amp; Highlights</h2>
+        </div>
+        <div class="events-grid" id="past-events-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="events-join-banner"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/events.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("events");
+      window.MVCR.initEventsPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

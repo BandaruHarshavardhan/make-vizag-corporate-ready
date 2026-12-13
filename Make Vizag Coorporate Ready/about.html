@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Learn about MVCR's mission, vision, and approach to bridging the gap between campus and corporate careers in Visakhapatnam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">About Us</span>
+        <h1 class="page-hero__title">Bridging the Gap Between Campus and Corporate.</h1>
+        <p class="page-hero__subtitle">
+          Make Vizag Corporate Ready is a community focused on empowering students with practical skills, professional confidence and industry awareness to help them prepare for the transition from campus to corporate careers.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="about-cards-section">
+      <div class="container">
+        <div class="editorial-grid" id="about-editorial-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--offwhite" id="about-approach-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Our Approach</span>
+          <h2 class="section-title">How We Build Corporate Readiness</h2>
+          <p class="section-subtitle">Three practical principles guide every workshop, cohort, and community initiative we deliver.</p>
+        </div>
+        <div class="initiatives-grid" id="about-approach-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="about-join-banner"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/team.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("about");
+      window.MVCR.initAboutPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>

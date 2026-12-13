@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team · Make Vizag Corporate Ready (MVCR)</title>
+  <meta name="description" content="Meet the Community Head and Core Team leading Make Vizag Corporate Ready (MVCR)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/bootstrap-theme.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Leadership &amp; Core Team</span>
+        <h1 class="page-hero__title">Meet the People Behind MVCR</h1>
+        <p class="page-hero__subtitle">
+          The leadership and core team behind Make Vizag Corporate Ready (MVCR).
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" id="team-page-container"></div>
+    </section>
+
+    <section class="section section--offwhite">
+      <div class="container" id="team-join-banner"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/team.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/pages.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.MVCR.renderNavbar("team");
+      window.MVCR.initTeamPage();
+      window.MVCR.renderFooter();
+      window.MVCR.initInteractions();
+    });
+  </script>
+</body>
+</html>
