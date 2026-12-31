@@ -30,8 +30,12 @@ app.use(async (_req, _res, next) => {
 app.use("/api", apiRouter);
 
 // Serve built React client in local/standard Node production
-const clientDistPath = path.resolve(__dirname, "../client/dist");
-if (fs.existsSync(clientDistPath)) {
+const candidateDistPaths = [
+  path.resolve(__dirname, "../client/dist"),
+  path.resolve(process.cwd(), "client/dist")
+];
+const clientDistPath = candidateDistPaths.find((p) => fs.existsSync(path.join(p, "index.html")));
+if (clientDistPath) {
   app.use(express.static(clientDistPath));
   app.get("*", (_req, res) => {
     res.sendFile(path.join(clientDistPath, "index.html"));
