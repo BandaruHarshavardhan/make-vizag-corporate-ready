@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { ArrowRightIcon, LinkedInIcon } from "./Icons.jsx";
 
 function getInitials(name) {
@@ -37,6 +37,8 @@ export function PortraitOrInitials({ member }) {
 
 export default function TeamSection({ team }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const openProfile = (memberId) => navigate(`/team/${memberId}`, { state: { from: location.pathname } });
 
   if (!team || !team.length) {
     return (
@@ -55,11 +57,11 @@ export default function TeamSection({ team }) {
       {head && (
         <article
           className="team-featured"
-          onClick={() => navigate(`/team/${head.id}`)}
+          onClick={() => openProfile(head.id)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              navigate(`/team/${head.id}`);
+              openProfile(head.id);
             }
           }}
           role="link"
@@ -77,6 +79,7 @@ export default function TeamSection({ team }) {
             <div className="team-featured__actions">
               <Link
                 to={`/team/${head.id}`}
+                state={{ from: location.pathname }}
                 className="btn btn-mvcr-primary btn-mvcr-sm"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -104,11 +107,11 @@ export default function TeamSection({ team }) {
             <div className="col-md-6 col-lg-4" key={member.id}>
               <article
                 className="card mvcr-card h-100 team-card"
-                onClick={() => navigate(`/team/${member.id}`)}
+                onClick={() => openProfile(member.id)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    navigate(`/team/${member.id}`);
+                    openProfile(member.id);
                   }
                 }}
                 role="link"

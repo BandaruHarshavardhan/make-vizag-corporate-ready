@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import { api } from "../api/client.js";
 import { PortraitOrInitials } from "../components/TeamSection.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -14,6 +14,9 @@ import {
 
 export default function MemberProfilePage({ team }) {
   const { id } = useParams();
+  const location = useLocation();
+  const backTo = location.state?.from || "/team";
+  const backLabel = backTo === "/" ? "Back to Home" : "Meet the MVCR Team";
   const [member, setMember] = useState(() => (team || []).find((m) => m.id === id) || null);
   const [loading, setLoading] = useState(!member);
   const [openIndex, setOpenIndex] = useState(0);
@@ -70,8 +73,8 @@ export default function MemberProfilePage({ team }) {
                 ? "The requested team member profile could not be found."
                 : "Verified team member profiles have not been published yet."}
             </p>
-            <Link to="/team" className="btn btn-mvcr-primary">
-              <ArrowLeftIcon /> Meet the MVCR Team
+            <Link to={backTo} className="btn btn-mvcr-primary">
+              <ArrowLeftIcon /> {backLabel}
             </Link>
           </div>
         </div>
@@ -107,8 +110,8 @@ export default function MemberProfilePage({ team }) {
       <section className={`profile-hero ${member.isHead ? "profile-hero--featured" : ""}`}>
         <div className="container">
           <div className="mb-4 hero-anim-1">
-            <Link to="/team" className="btn btn-mvcr-secondary btn-mvcr-sm">
-              <ArrowLeftIcon /> Meet the MVCR Team
+            <Link to={backTo} className="btn btn-mvcr-secondary btn-mvcr-sm">
+              <ArrowLeftIcon /> {backLabel}
             </Link>
           </div>
           <div className="row align-items-center g-4 g-lg-5">
