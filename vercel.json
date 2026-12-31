@@ -1,14 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "installCommand": "npm run install:all",
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.mjs": {
       "includeFiles": "{server/**,client/dist/**}"
-    },
-    "server/server.js": {
-      "includeFiles": "client/dist/**"
     }
   },
   "rewrites": [
