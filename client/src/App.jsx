@@ -13,14 +13,18 @@ import InitiativesPage from "./pages/InitiativesPage.jsx";
 import EventsPage from "./pages/EventsPage.jsx";
 import JoinPage from "./pages/JoinPage.jsx";
 
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+function forceScrollTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-  }, []);
 
   useLayoutEffect(() => {
     if (hash) {
@@ -30,9 +34,9 @@ function ScrollToTop() {
         return;
       }
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    forceScrollTop();
+    const rafId = window.requestAnimationFrame(forceScrollTop);
+    return () => window.cancelAnimationFrame(rafId);
   }, [pathname, hash]);
 
   return null;
