@@ -288,11 +288,11 @@ export default function MemberProfilePage({ team }) {
                             <ArrowRightIcon />
                           </a>
                           {s.isEmail && (
-                            <div className="d-flex align-items-center justify-content-between px-1">
+                            <div className="d-flex align-items-center justify-content-between pt-1">
                               <button
                                 type="button"
-                                className="btn btn-link btn-sm p-0 text-decoration-none"
-                                style={{ color: "var(--color-amethyst)", fontWeight: 600 }}
+                                className="btn btn-mvcr-secondary btn-mvcr-sm"
+                                style={{ minHeight: "44px" }}
                                 onClick={() => handleCopyEmail(s.label)}
                               >
                                 Copy email address

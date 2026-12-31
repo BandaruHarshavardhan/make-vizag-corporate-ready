@@ -2,12 +2,16 @@
    MVCR Page-Specific Styles & Responsive Rules
    ========================================================================== */
 
+main {
+  overflow-x: clip;
+}
+
 /* ---------- Hero Section ---------- */
 .hero {
   position: relative;
   padding-top: var(--space-16);
   padding-bottom: var(--space-20);
-  overflow: hidden;
+  overflow-x: clip;
   background-color: var(--color-white);
   background-image:
     radial-gradient(circle at 85% 15%, var(--color-lilac-25) 0%, transparent 45%),

@@ -73,6 +73,19 @@
   padding-inline: 16px;
 }
 
+/* Soft top mask prevents scrolled content from peeking above the floating navbar */
+.mvcr-navbar-wrap::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 .mvcr-navbar {
   max-width: var(--container-max);
   margin-inline: auto;
@@ -205,6 +218,9 @@
   background-color: var(--color-surface);
   border-radius: var(--radius-full);
   padding: 0.55rem 1.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .mvcr-pills .nav-link:hover {

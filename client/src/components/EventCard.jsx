@@ -25,12 +25,11 @@ export default function EventCard({ event, onOpenPoster }) {
           >
             <img src={event.poster} alt={event.title} loading="lazy" />
             <span className={`event-card__status ${statusClass}`}>{statusLabel}</span>
-            <span className="poster-zoom-badge">View Poster</span>
           </div>
         ) : (
           <div className="event-card__header-band">
             <span className="d-inline-flex align-items-center gap-2 fw-semibold small" style={{ color: "var(--color-indigo)" }}>
-              <CalendarIcon /> Weekly Community Gathering
+              <CalendarIcon /> Weekly Meetup
             </span>
             <span className={`badge ${isUpcoming ? "mvcr-badge-indigo" : "mvcr-badge-soft"}`}>
               {statusLabel}
@@ -48,7 +47,7 @@ export default function EventCard({ event, onOpenPoster }) {
           </div>
           <h3 className="event-card__title">{event.title}</h3>
           <p className="event-card__desc">{event.description}</p>
-          {((isUpcoming && event.registrationUrl) || (!isUpcoming && event.gallery?.length > 0)) && (
+          {(event.poster || (isUpcoming && event.registrationUrl) || (!isUpcoming && event.gallery?.length > 0)) && (
             <div className="event-card__footer">
               {isUpcoming && event.registrationUrl && (
                 <a
@@ -59,6 +58,15 @@ export default function EventCard({ event, onOpenPoster }) {
                 >
                   Register Now <ExternalLinkIcon />
                 </a>
+              )}
+              {event.poster && (
+                <button
+                  type="button"
+                  className="btn btn-mvcr-secondary btn-mvcr-sm"
+                  onClick={() => onOpenPoster?.(event.poster, event.title)}
+                >
+                  View Full Poster
+                </button>
               )}
               {!isUpcoming && event.gallery?.length > 0 && (
                 <span className="text-muted small fw-semibold">{event.gallery.length} photos</span>

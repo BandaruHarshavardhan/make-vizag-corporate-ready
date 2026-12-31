@@ -223,10 +223,10 @@
 
 @media (max-width: 576px) {
   .mvcr-back-to-top {
-    bottom: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
     right: 16px;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 }
 
