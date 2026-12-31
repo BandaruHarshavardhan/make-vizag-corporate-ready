@@ -16,10 +16,20 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Ensure DB connection is attempted before handling API requests (serverless-safe)
+let dbInitPromise = null;
+app.use(async (_req, _res, next) => {
+  if (!dbInitPromise) {
+    dbInitPromise = connectDB();
+  }
+  await dbInitPromise;
+  next();
+});
+
 // API routes
 app.use("/api", apiRouter);
 
-// Serve built React client in production if present
+// Serve built React client in local/standard Node production
 const clientDistPath = path.resolve(__dirname, "../client/dist");
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
@@ -34,8 +44,12 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "Internal server error" });
 });
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`[MVCR] Express server running on http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`[MVCR] Express server running on http://localhost:${PORT}`);
+    });
   });
-});
+}
+
+export default app;
