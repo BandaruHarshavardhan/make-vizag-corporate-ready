@@ -98,10 +98,9 @@ export default function Navbar() {
       >
         <div className="offcanvas-header border-bottom">
           <div className="brand-logo" id="mvcrOffcanvasLabel">
-            <span className="brand-logo__mark">M</span>
+            <span className="brand-logo__mark" style={{ width: "30px", height: "30px", fontSize: "0.8rem" }}>M</span>
             <span className="brand-logo__text">
-              <span>MVCR</span>
-              <span className="brand-logo__sub">Make Vizag Corporate Ready</span>
+              <span style={{ fontSize: "1rem" }}>MVCR</span>
             </span>
           </div>
           <button
@@ -111,7 +110,7 @@ export default function Navbar() {
             aria-label="Close"
           ></button>
         </div>
-        <div className="offcanvas-body d-flex flex-column gap-2 p-4">
+        <div className="offcanvas-body d-flex flex-column gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -123,7 +122,7 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          <Link to="/join" className="btn btn-mvcr-primary mt-3 w-100" onClick={closeMobileMenu}>
+          <Link to="/join" className="btn btn-mvcr-primary btn-mvcr-sm mt-3 w-100 justify-content-center" onClick={closeMobileMenu}>
             Join Our Community
           </Link>
         </div>

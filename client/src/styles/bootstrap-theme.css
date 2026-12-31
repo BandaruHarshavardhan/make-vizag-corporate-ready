@@ -68,7 +68,7 @@
 /* Bootstrap Navbar Integration (Floating Glassmorphic Bar) */
 .mvcr-navbar-wrap {
   position: sticky;
-  top: 12px;
+  top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
   z-index: var(--z-navbar);
   padding-inline: 16px;
 }
@@ -116,12 +116,31 @@
   background-color: var(--color-lilac-25);
 }
 
+/* Compact Mobile Offcanvas Drawer */
+.mvcr-offcanvas {
+  --bs-offcanvas-width: min(272px, 76vw);
+  border-top-left-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.mvcr-offcanvas .offcanvas-header {
+  padding: 0.875rem 1rem;
+}
+
+.mvcr-offcanvas .offcanvas-body {
+  padding: 0.75rem 1rem 1.25rem;
+}
+
 .mvcr-offcanvas .nav-link {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-ink-secondary);
-  padding: 0.85rem 1rem;
+  padding: 0.6rem 0.875rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
   border-radius: var(--radius-md);
 }
 
@@ -129,6 +148,18 @@
 .mvcr-offcanvas .nav-link:hover {
   color: var(--color-indigo);
   background-color: var(--color-lilac-15);
+}
+
+@media (max-width: 768px) {
+  .mvcr-navbar-wrap {
+    top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px));
+    padding-inline: 12px;
+  }
+
+  .mvcr-navbar {
+    min-height: 58px;
+    border-radius: var(--radius-md);
+  }
 }
 
 /* Bootstrap Card Upgrades */
